@@ -4,7 +4,6 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Player from '../components/Player.astro';
 import ListenAnywhere from '../components/ListenAnywhere.astro';
-import TalkToDj from '../components/TalkToDj.astro';
 import RequestDesk from '../components/RequestDesk.astro';
 import OnAir from '../components/OnAir.astro';
 import OutpostSignup from '../components/OutpostSignup.astro';
@@ -44,19 +43,15 @@ const outpostFlash = outpostFlashMessage(Astro.url.searchParams.get('outpost'));
       </p>
     </section>
 
-    <section class="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      <div class="space-y-8">
-        <OnAir initial={feed}>
-          <Player streamUrl={streamUrl} />
-        </OnAir>
-        <ListenAnywhere />
-        <OutpostSignup flash={outpostFlash}>
-          <Panther slot="loaf" pose="loaf" />
-        </OutpostSignup>
-        <RequestDesk />
-      </div>
-
-      <TalkToDj />
+    <section class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+      <OnAir initial={feed}>
+        <Player streamUrl={streamUrl} />
+      </OnAir>
+      <ListenAnywhere />
+      <OutpostSignup flash={outpostFlash}>
+        <Panther slot="loaf" pose="loaf" />
+      </OutpostSignup>
+      <RequestDesk />
     </section>
   </main>
   <SiteFooter />

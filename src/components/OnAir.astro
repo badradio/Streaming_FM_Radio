@@ -3,6 +3,7 @@ import type { Live365Result } from '../lib/live365/normalize';
 import Feedback from './Feedback.astro';
 import Panther from './Panther.astro';
 import PantherWalk from './PantherWalk.astro';
+import TalkToDj from './TalkToDj.astro';
 
 interface Props {
   initial: Live365Result;
@@ -22,12 +23,20 @@ const seed = JSON.stringify(initial).replace(/</g, '\\u003c');
   <div class="flex flex-col gap-10 sm:flex-row sm:items-end">
     <slot />
     <section aria-labelledby="now-playing-heading" class="min-w-0 flex-1">
-      <p
-        data-on-air-badge
-        class="mb-3 inline-block border border-amber/50 bg-amber/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-amber"
-      >
-        {badge}
-      </p>
+      <div data-djchat class="mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <p
+            data-on-air-badge
+            class="inline-block border border-amber/50 bg-amber/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-amber"
+          >
+            {badge}
+          </p>
+          <TalkToDj />
+        </div>
+        <p class="mt-1.5 max-w-prose font-mono text-[0.6rem] leading-snug text-dim">
+          AI DJ. 2 callers at a time, 10 minutes each. Chats aren't kept.
+        </p>
+      </div>
       <p id="now-playing-heading" class="font-mono text-xs uppercase tracking-[0.22em] text-muted">Now playing</p>
       <div data-on-air-now>
         {
