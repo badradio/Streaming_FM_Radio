@@ -8,7 +8,7 @@ Licensed radio is coming via **Live365** (they bundle SoundExchange + the PROs).
 
 ## What this slice is
 
-- A listen page: play/pause, station log (now playing + recently played), request desk, chat shell, soft **Outpost transmissions** signup
+- A listen page: play/pause, station log (now playing + recently played), request desk, **Talk to the DJ** (opens `djchat.badradio.rocks`), soft **Outpost transmissions** signup
 - A password-protected **operator desk** (`/admin`) — one `ADMIN_PASSWORD`, no user-account product
 - Git catalog + seed day set: [`src/data/catalog.json`](src/data/catalog.json), [`src/data/playlists/day-set.json`](src/data/playlists/day-set.json)
 - Queue insert and AutoDJ pick that **refuse** 1-hour-delay and Sound Recording Performance Complement violations
@@ -420,7 +420,7 @@ This catalog’s `audio_url` fields are empty on purpose. We are not hosting the
 ## Later (not this slice)
 
 1. Live365 account + `PUBLIC_STREAM_URL` on the Worker
-2. Chat Worker
+2. Chat Worker (live DJ chat is on djchat.badradio.rocks, not this Worker)
 3. AI DJ voice
 4. Full library ingest / DIY Icecast / filing SoundExchange ourselves
 

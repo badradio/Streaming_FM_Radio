@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Player from '../components/Player.astro';
 import ListenAnywhere from '../components/ListenAnywhere.astro';
-import Chat from '../components/Chat.astro';
+import TalkToDj from '../components/TalkToDj.astro';
 import RequestDesk from '../components/RequestDesk.astro';
 import OnAir from '../components/OnAir.astro';
 import OutpostSignup from '../components/OutpostSignup.astro';
@@ -56,7 +56,7 @@ const outpostFlash = outpostFlashMessage(Astro.url.searchParams.get('outpost'));
         <RequestDesk />
       </div>
 
-      <Chat />
+      <TalkToDj />
     </section>
   </main>
   <SiteFooter />
