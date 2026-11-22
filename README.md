@@ -1,14 +1,14 @@
 # Bad Radio
 
-Underground FM. Hit play on one stream. Requests wait.
+Underground FM. Hit play on one stream. We don't take song requests right now. That may change down the road.
 
-**badradio.rocks** is this site. **badradio.com** is the existing WordPress placeholder — this repo does not assume we control that DNS yet.
+**badradio.rocks** is this site. **badradio.com** is the station’s main site (Live at Five, Terms, Privacy). This Worker does not touch that DNS.
 
-Licensed radio is coming via **Live365** (they bundle SoundExchange + the PROs). This site keeps the day’s **set playlist** and the listener **request queue**. The ~250GB library and a DIY Icecast / SoundExchange stack are later.
+Licensed radio is via **Live365** (they bundle SoundExchange and the PROs). This site keeps the day’s **set playlist**. The public listen page does not take song requests right now.
 
 ## What this slice is
 
-- A listen page: play/pause, station log (now playing + recently played), request desk, **Talk to the DJ** (opens `djchat.badradio.rocks`), soft **Outpost transmissions** signup
+- A listen page: play/pause, station log (now playing + recently played), **Talk to the DJ** (opens `djchat.badradio.rocks` for Synth), soft **Outpost transmissions** signup. No public request desk.
 - A password-protected **operator desk** (`/admin`) — one `ADMIN_PASSWORD`, no user-account product
 - Git catalog + seed day set: [`src/data/catalog.json`](src/data/catalog.json), [`src/data/playlists/day-set.json`](src/data/playlists/day-set.json)
 - Queue insert and AutoDJ pick that **refuse** 1-hour-delay and Sound Recording Performance Complement violations
@@ -22,26 +22,25 @@ Licensed radio is coming via **Live365** (they bundle SoundExchange + the PROs).
 - Embeddable **`/widget`** player (iframe + optional `embed.js`) and a **PWA**. The listen page has a visible **listen anywhere** install/download section (not hidden until the browser prompt).
 - Preview-gated **listener feedback** (`?preview=feedback`, remembered in localStorage): thumbs on the current track plus an optional 200-character note. Hidden on the public page until that flag is on.
 
-Player, now-playing, request desk, and admin desk stay on the page. Signup never blocks play.
+Player, now-playing, Talk to the DJ, and the admin desk stay on the page. Signup never blocks play.
 
 ## What this is not
 
 - Not Spotify, Apple MusicKit, or any DSP-embed origin
 - Not a 250GB upload, not SoundExchange filings, not a Live365 purchase
-- Not an AI DJ voice
 - Not an advance timed playlist for listeners (no “this song at 9:00”)
 - Not WordPress, not user accounts, not fake listener counts
 
 ## Programming rules (encoded)
 
 1. The day starts from a **set playlist** the operator defines.
-2. Listener requests go into a **queue**, not on-air immediately.
-3. `earliest_play_at = request_time + at least 1 hour`. Not within 1 hour of the request, and not at a time the requester designates.
+2. The public site does not take song requests right now. The operator desk still has a queue for later.
+3. Desk-side `earliest_play_at = request_time + at least 1 hour` if that queue is used again.
 4. **Sound Recording Performance Complement** — in any rolling 3-hour window:
    - max 3 tracks from one album (max 2 consecutive)
    - max 4 from one featured artist (max 3 consecutive)
 5. Queue insert **and** AutoDJ pick refuse violations.
-6. Public site: now playing + recently played + “requests play later, not next.” The desk can see up-next and `earliest_play_at`.
+6. Public site: now playing + recently played. We don't take song requests right now. The desk can see up-next and `earliest_play_at`.
 
 Unit tests: `npm test` ([`tests/srpc.test.ts`](tests/srpc.test.ts), [`tests/delay.test.ts`](tests/delay.test.ts), [`tests/autodj.test.ts`](tests/autodj.test.ts), [`tests/live365.test.ts`](tests/live365.test.ts), [`tests/operator.test.ts`](tests/operator.test.ts), [`tests/airlog.test.ts`](tests/airlog.test.ts), [`tests/master.test.ts`](tests/master.test.ts), [`tests/stream-redirect.test.ts`](tests/stream-redirect.test.ts), [`tests/outpost.test.ts`](tests/outpost.test.ts), [`tests/widget.test.ts`](tests/widget.test.ts), [`tests/sw.test.ts`](tests/sw.test.ts), [`tests/player-stream.test.ts`](tests/player-stream.test.ts), [`tests/plays.test.ts`](tests/plays.test.ts), [`tests/feedback.test.ts`](tests/feedback.test.ts)).
 
@@ -182,7 +181,7 @@ Native apps are out of scope.
 
 ### Mark — paste the widget on badradio.com
 
-This Worker is **`badradio`** (badradio.rocks) only. It does not touch badradio.com DNS or Worker `badradio-com`. After deploy, paste the iframe (or `embed.js`) into the WordPress/placeholder site when you want the player on `.com`.
+This Worker is **`badradio`** (badradio.rocks) only. It does not touch badradio.com DNS or Worker `badradio-com`. After deploy, paste the iframe (or `embed.js`) into badradio.com when you want the player there.
 
 ## Live365 — how this desk is meant to feed the stream
 
@@ -205,7 +204,7 @@ Hidden until `?preview=feedback` is on the listen page or `/widget`. That choice
 Votes and typed notes only — no voice, no conversation transcripts, no raw IP.
 
 - **Votes.** Thumbs up / down on the current track. The Worker takes artist / title / `started_at` from server-side now-playing (`reconcileDeskWithAir`), never from the client. One vote per anonymous `session_id` + artist + title + `started_at`; a new vote replaces the old one. Session id is a random 32-hex value in `localStorage` (`br_feedback_session`) — no login. Country and city come from `request.cf` only.
-- **Notes.** Optional form: kind `where_i_am` / `request` / `dedication`, body max 200 characters. Same session, geo, and time fields, plus the track that was on air. Honeypot field `website` (bots get a fake success). HTML, entities, and links are stripped or rejected. A small bad-word list returns a friendly error.
+- **Notes.** Optional form: kind `where_i_am` / `dedication`, body max 200 characters. Kind `request` is rejected. Same session, geo, and time fields, plus the track that was on air. Honeypot field `website` (bots get a fake success). HTML, entities, and links are stripped or rejected. A small bad-word list returns a friendly error.
 - **Rate limits.** KV windows on `STATION`: 30 votes / hour and 5 messages / hour, keyed by session and by a SHA-256 prefix of the connecting IP. The hash is never written to D1.
 - **D1** tables `votes` and `messages` on `badradio-master` (binding `MASTER`). Migration [`0005_feedback.sql`](migrations/0005_feedback.sql). Runtime also `CREATE TABLE IF NOT EXISTS` the same way `plays` does.
 - **Mark’s results.** `GET /api/feedback/summary?artist=` → votes per airing (`up`, `down`, `net`, `lastVoted`) newest first. `GET /api/feedback/messages?kind=&limit=` → recent notes. Both require `FEEDBACK_ADMIN_KEY`. Small page: `/admin/feedback`.

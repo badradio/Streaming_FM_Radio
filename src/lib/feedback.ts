@@ -1,3 +1,4 @@
+import { NO_SONG_REQUESTS } from './copy';
 import { toChicagoLocal } from './plays';
 
 export const FEEDBACK_PREVIEW_QUERY = 'feedback';
@@ -10,12 +11,11 @@ export const FEEDBACK_MESSAGE_LIMIT_HOUR = 5;
 export const FEEDBACK_MESSAGES_DEFAULT = 50;
 export const FEEDBACK_MESSAGES_MAX = 200;
 
-export const MESSAGE_KINDS = ['where_i_am', 'request', 'dedication'] as const;
+export const MESSAGE_KINDS = ['where_i_am', 'dedication'] as const;
 export type MessageKind = (typeof MESSAGE_KINDS)[number];
 
 export const MESSAGE_KIND_LABELS: Record<MessageKind, string> = {
   where_i_am: 'Where I am',
-  request: 'Request',
   dedication: 'Dedication',
 };
 
@@ -116,8 +116,11 @@ export type CleanMessage =
 
 export function cleanMessage(kindRaw: unknown, bodyRaw: unknown): CleanMessage {
   const kind = typeof kindRaw === 'string' ? kindRaw.trim() : '';
+  if (kind === 'request') {
+    return { ok: false, error: NO_SONG_REQUESTS };
+  }
   if (!isMessageKind(kind)) {
-    return { ok: false, error: 'Pick where you are, a request, or a dedication.' };
+    return { ok: false, error: 'Pick where you are or a dedication.' };
   }
   const raw = typeof bodyRaw === 'string' ? bodyRaw : '';
   const body = stripHtml(raw);
@@ -222,7 +225,7 @@ export function listMessagesSql(options: { kind?: MessageKind; limit: number }):
 
 export function parseMessageQuery(search: URLSearchParams): { kind?: MessageKind; limit: number } | { error: string } {
   const kindRaw = (search.get('kind') ?? '').trim();
-  if (kindRaw && !isMessageKind(kindRaw)) return { error: 'kind must be where_i_am, request, or dedication' };
+  if (kindRaw && !isMessageKind(kindRaw)) return { error: 'kind must be where_i_am or dedication' };
   let limit = FEEDBACK_MESSAGES_DEFAULT;
   const limitRaw = search.get('limit');
   if (limitRaw !== null && limitRaw.trim() !== '') {

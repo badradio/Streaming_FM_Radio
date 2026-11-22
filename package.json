@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
-  "description": "Bad Radio — underground FM. Live365-licensed stream, delayed request queue.",
+  "description": "Bad Radio — underground FM. Live365-licensed stream.",
   "engines": {
     "node": ">=22.12.0"
   },

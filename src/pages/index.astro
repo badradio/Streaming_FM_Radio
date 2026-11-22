@@ -4,7 +4,6 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Player from '../components/Player.astro';
 import ListenAnywhere from '../components/ListenAnywhere.astro';
-import RequestDesk from '../components/RequestDesk.astro';
 import OnAir from '../components/OnAir.astro';
 import OutpostSignup from '../components/OutpostSignup.astro';
 import Panther from '../components/Panther.astro';
@@ -22,7 +21,7 @@ const outpostFlash = outpostFlashMessage(Astro.url.searchParams.get('outpost'));
 
 <Base
   title="Bad Radio — Listen live"
-  description="Hit play on Bad Radio. Licensed radio coming via Live365. Requests are delayed — they play later, not next."
+  description="Hit play on badradio. Licensed radio via Live365. We don't take song requests right now. That may change down the road."
 >
   <SiteHeader current="listen" />
   <main id="main">
@@ -31,8 +30,8 @@ const outpostFlash = outpostFlashMessage(Astro.url.searchParams.get('outpost'));
     <section class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
       <p class="font-mono text-xs uppercase tracking-[0.22em] text-muted">Listen</p>
       <p class="mt-3 max-w-3xl font-serif text-lg text-ink/85 sm:text-xl">
-        Licensed radio coming via Live365. Now playing is their on-air metadata. This site keeps the day’s set and the
-        request queue — requests sit at least one hour; they play later, not next.
+        Licensed radio via Live365. Now playing is their on-air metadata. We don't take song requests right now. That
+        may change down the road.
         {
           connected ? (
             ''
@@ -51,7 +50,6 @@ const outpostFlash = outpostFlashMessage(Astro.url.searchParams.get('outpost'));
       <OutpostSignup flash={outpostFlash}>
         <Panther slot="loaf" pose="loaf" />
       </OutpostSignup>
-      <RequestDesk />
     </section>
   </main>
   <SiteFooter />

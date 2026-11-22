@@ -61,7 +61,7 @@ const seed = JSON.stringify(initial).replace(/</g, '\\u003c');
                 Nothing on air listed
               </p>
               <p data-on-air-title class="mt-3 font-serif text-xl text-ink/90">
-                Metadata comes from Live365 when the mount is up. Requests still play later, not next.
+                Metadata comes from Live365 when the mount is up. We don't take song requests right now.
               </p>
             </>
           )
@@ -156,7 +156,7 @@ const seed = JSON.stringify(initial).replace(/</g, '\\u003c');
       } else {
         badge.textContent = feed.ok ? 'Live365 — nothing listed' : 'On-air metadata unavailable';
         artistEl.textContent = 'Nothing on air listed';
-        titleEl.textContent = 'Metadata comes from Live365 when the mount is up. Requests still play later, not next.';
+        titleEl.textContent = "Metadata comes from Live365 when the mount is up. We don't take song requests right now.";
         titleEl.className = 'mt-3 font-serif text-xl text-ink/90';
       }
 

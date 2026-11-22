@@ -2,7 +2,7 @@ This is a backup mirror of the badradio.rocks Worker.
 
 Source of truth is the Cursor Origin repo. No secrets are included.
 
-Commit of main: 322db2e30165d4c53ef381449efde3a29c1a890d
+Commit of main: 15a79225d12f8e98cb1103167d4ad83a79813c68
 
 Deploy steps:
 1. npm ci

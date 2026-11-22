@@ -98,14 +98,18 @@ describe('messages', () => {
       kind: 'where_i_am',
       body: 'Chicago tonight',
     });
-    expect(cleanMessage('request', '<script>alert(1)</script>Play Fire And Rain')).toMatchObject({
+    expect(cleanMessage('dedication', '<script>alert(1)</script>Play Fire And Rain')).toMatchObject({
       ok: true,
       body: 'Play Fire And Rain',
     });
     expect(cleanMessage('dedication', 'For Jan — https://x.test').ok).toBe(false);
-    expect(cleanMessage('request', 'x'.repeat(FEEDBACK_MESSAGE_MAX + 1)).ok).toBe(false);
+    expect(cleanMessage('dedication', 'x'.repeat(FEEDBACK_MESSAGE_MAX + 1)).ok).toBe(false);
     expect(cleanMessage('shout', 'Hello').ok).toBe(false);
     expect(cleanMessage('where_i_am', '   ').ok).toBe(false);
+    expect(cleanMessage('request', 'Please play Fire And Rain')).toMatchObject({
+      ok: false,
+      error: "We don't take song requests right now. That may change down the road.",
+    });
   });
 
   it('filters obvious slurs as whole tokens, not substrings', () => {
@@ -117,8 +121,9 @@ describe('messages', () => {
   });
 
   it('filters recent notes by kind and clamps limit', () => {
-    const parsed = parseMessageQuery(new URLSearchParams('kind=request&limit=9'));
-    expect(parsed).toEqual({ kind: 'request', limit: 9 });
+    const parsed = parseMessageQuery(new URLSearchParams('kind=dedication&limit=9'));
+    expect(parsed).toEqual({ kind: 'dedication', limit: 9 });
+    expect(parseMessageQuery(new URLSearchParams('kind=request'))).toMatchObject({ error: expect.stringMatching(/kind/) });
     expect(parseMessageQuery(new URLSearchParams('limit=999'))).toEqual({ limit: 200 });
     expect(parseMessageQuery(new URLSearchParams('kind=spam'))).toMatchObject({ error: expect.stringMatching(/kind/) });
     const { sql, values } = listMessagesSql({ kind: 'dedication', limit: 20 });

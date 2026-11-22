@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   return Response.json({
     now: now ? publicTrack(now) : null,
     recent: recent.map(publicTrack),
-    note: 'Requests play later, not next.',
+    note: "We don't take song requests right now. That may change down the road.",
   });
 };
 
