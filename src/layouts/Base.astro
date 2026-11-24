@@ -14,7 +14,7 @@ const isWidget = chrome === 'widget';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[isWidget && 'overflow-x-clip']}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

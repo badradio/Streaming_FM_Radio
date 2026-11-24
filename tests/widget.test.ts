@@ -4,6 +4,7 @@ import { isJunkAirTrack, isPlaceholderArtUrl, stripPlaceholderArt } from '../src
 import { normalizeLive365Station } from '../src/lib/live365/normalize';
 import { relativeTime } from '../src/lib/relative-time';
 import { hydrateWidgetRecent, mergeWidgetRecent } from '../src/lib/widget-recent';
+import { SOCIAL_LINKS } from '../src/lib/socials';
 
 describe('junk air tracks', () => {
   it('drops Live365 new-stop cues like j02', () => {
@@ -158,6 +159,27 @@ describe('embed origins', () => {
     );
     expect(framed.headers.get('X-Frame-Options')).toBeNull();
     expect(framed.headers.get('Content-Security-Policy')).toBe(frameAncestorsCsp());
+  });
+});
+
+describe('social links', () => {
+  it('matches the six badradio.com footer profiles', () => {
+    expect(SOCIAL_LINKS.map((item) => item.href)).toEqual([
+      'https://x.com/badradio',
+      'https://www.facebook.com/badradio',
+      'https://www.instagram.com/mybadradio',
+      'https://www.tiktok.com/@badradio73',
+      'https://www.youtube.com/@badradio999',
+      'https://www.linkedin.com/company/badradio-rocks/',
+    ]);
+    expect(SOCIAL_LINKS.map((item) => item.label)).toEqual([
+      'X',
+      'Facebook',
+      'Instagram',
+      'TikTok',
+      'YouTube',
+      'LinkedIn',
+    ]);
   });
 });
 

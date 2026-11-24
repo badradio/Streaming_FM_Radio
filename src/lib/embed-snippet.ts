@@ -3,5 +3,5 @@ export const WIDGET_IFRAME_SNIPPET = `<iframe
   title="badradio live player"
   loading="lazy"
   allow="autoplay"
-  style="width:100%;height:580px;border:0;overflow:hidden;background:#080705"
+  style="width:100%;height:700px;border:0;overflow:hidden;background:#080705"
 ></iframe>`;

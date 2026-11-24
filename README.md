@@ -155,7 +155,7 @@ Framing is allowed only from:
   title="badradio live player"
   loading="lazy"
   allow="autoplay"
-  style="width:100%;height:580px;border:0;overflow:hidden;background:#080705"
+  style="width:100%;height:700px;border:0;overflow:hidden;background:#080705"
 ></iframe>
 ```
 
@@ -164,7 +164,7 @@ Works at ~320px (stacked) and as a wide 100% strip (now playing + recent side by
 ### Optional `embed.js`
 
 ```html
-<script src="https://badradio.rocks/embed.js" async data-height="580"></script>
+<script src="https://badradio.rocks/embed.js" async data-height="700"></script>
 ```
 
 Injects the same iframe. Leave this snippet on **badradio.com** (WordPress / `badradio-com` Worker is out of this repo).

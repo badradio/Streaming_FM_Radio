@@ -4,6 +4,7 @@ import Feedback from './Feedback.astro';
 import Panther from './Panther.astro';
 import PantherWalk from './PantherWalk.astro';
 import TalkToDj from './TalkToDj.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   initial: Live365Result;
@@ -17,14 +18,14 @@ const badge = live ? 'On air — Live365' : initial.ok ? 'Live365 — nothing li
 const seed = JSON.stringify(initial).replace(/</g, '\\u003c');
 ---
 
-<div data-on-air class="space-y-8 overflow-x-hidden">
+<div data-on-air class="space-y-8 overflow-x-clip">
   <script type="application/json" data-on-air-seed set:html={seed}></script>
 
   <div class="flex flex-col gap-10 sm:flex-row sm:items-end">
     <slot />
     <section aria-labelledby="now-playing-heading" class="min-w-0 flex-1">
-      <div data-djchat class="mb-3">
-        <div class="flex flex-wrap items-center gap-2">
+      <div data-djchat class="mb-3 min-w-0">
+        <div class="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <p
             data-on-air-badge
             class="inline-block border border-amber/50 bg-amber/10 px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-amber"
@@ -70,6 +71,8 @@ const seed = JSON.stringify(initial).replace(/</g, '\\u003c');
       <Feedback />
     </section>
   </div>
+
+  <SocialLinks />
 
   <PantherWalk />
 

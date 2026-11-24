@@ -1,15 +1,31 @@
 ---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const DJCHAT_URL = 'https://djchat.badradio.rocks';
-const CAPTION = 'AI DJ. 2 callers at a time, 10 minutes each. Chats aren\'t kept.';
+const CAPTION = "AI DJ. 2 callers at a time, 10 minutes each. Chats aren't kept.";
 ---
 
 <a
   href={DJCHAT_URL}
   target="_blank"
   rel="noopener"
+  id="djchat-button"
   data-djchat-button
+  class:list={[
+    'djchat-button relative z-[2] box-border inline-flex max-w-full shrink-0 flex-wrap items-center gap-1.5 border border-amber font-mono uppercase text-amber hover:bg-amber hover:text-void focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber',
+    compact
+      ? 'px-2 py-1 text-[0.6rem] tracking-[0.08em]'
+      : 'px-2 py-0.5 text-[0.65rem] tracking-[0.16em]',
+  ]}
   title={CAPTION}
-  class="inline-flex shrink-0 items-center whitespace-nowrap border border-amber px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-amber hover:bg-amber hover:text-void focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
 >
+  <svg class:list={[compact ? 'size-3.5' : 'size-4']} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+    <path
+      d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h2v-7H7v-2a5 5 0 0 1 10 0v2h-2v7h2a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8Zm-3 12v3H7a1 1 0 0 1-1-1v-2h3Zm8 3h-2v-3h3v2a1 1 0 0 1-1 1Z"
+    ></path>
+  </svg>
   Talk to the DJ
 </a>

@@ -26,6 +26,24 @@ body {
   font-family: var(--font-serif);
 }
 
+/* Keep the DJ Chat pill fully inside a 340–400px iframe (badradio.com). */
+.djchat-button {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.widget-shell {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .djchat-button {
+    -webkit-transform: translateZ(0);
+  }
+}
+
 ::selection {
   background: var(--color-amber);
   color: var(--color-void);

@@ -1,7 +1,7 @@
 /**
  * Tiny embed helper for badradio.com / badradio.rocks.
  * Usage: <script src="https://badradio.rocks/embed.js" async></script>
- * Optional: data-height="580"
+ * Optional: data-height="700"
  */
 (function () {
   var script = document.currentScript;
@@ -11,7 +11,7 @@
   } catch (err) {
     origin = 'https://badradio.rocks';
   }
-  var height = '580';
+  var height = '700';
   if (script && script.getAttribute) {
     var requested = script.getAttribute('data-height');
     if (requested && /^\d{2,4}$/.test(requested)) height = requested;
