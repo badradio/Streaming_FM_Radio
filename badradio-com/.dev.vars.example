@@ -1,0 +1,8 @@
+# Optional. Leave unset and the contact form returns mail_not_configured
+# and the page offers a mailto to info@badradio.com.
+#
+# RESEND_API_KEY=
+# CONTACT_WEBHOOK_URL=
+#
+# Do not put secrets in wrangler json. For the deployed Worker:
+#   npx wrangler secret put RESEND_API_KEY -c wrangler.worker.jsonc

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Pages project, if a token with Pages permission is added later.
+  // Git is the only content source. Build command: none. Output is public/.
+  // Production currently uses the badradio-com Worker custom domains.
+  "name": "badradio-com",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-09-24",
+  "vars": {
+    "CONTACT_TO": "info@badradio.com",
+    "CONTACT_FROM": "outpost@badradio.com"
+  }
+}

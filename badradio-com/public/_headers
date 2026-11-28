@@ -1,0 +1,18 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: autoplay=(self "https://badradio.rocks"), camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-src https://badradio.rocks https://www.youtube-nocookie.com https://www.youtube.com
+  X-Frame-Options: SAMEORIGIN
+
+/api/*
+  Cache-Control: no-store
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/og/*
+  Cache-Control: public, max-age=86400

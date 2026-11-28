@@ -4,6 +4,13 @@ Underground FM. Hit play on one stream. We don't take song requests right now. T
 
 **badradio.rocks** is this site. **badradio.com** is the station’s main site (Live at Five, Terms, Privacy). This Worker does not touch that DNS.
 
+## GitHub backup layout
+
+This repository is a secret-free GitHub backup of both site Workers. See [BACKUP.md](BACKUP.md).
+
+- The repo root mirrors the **badradio.rocks** Worker (Cursor Origin `streaming-fm-radio/tmp-9a2e7e639e1125dd`, commit `6ace44ecc3fa148abc333af98219636806115022`).
+- [`badradio-com/`](badradio-com/) mirrors the **badradio.com** flat-site Worker (Cursor Origin `streaming-fm-radio/tmp-710f34f7515845e6`, commit `7517d665bf022bc524ef81e50891492030ad1489`).
+
 Licensed radio is via **Live365** (they bundle SoundExchange and the PROs). This site keeps the day’s **set playlist**. The public listen page does not take song requests right now.
 
 ## What this slice is
@@ -167,7 +174,7 @@ Works at ~320px (stacked) and as a wide 100% strip (now playing + recent side by
 <script src="https://badradio.rocks/embed.js" async data-height="700"></script>
 ```
 
-Injects the same iframe. Leave this snippet on **badradio.com** (WordPress / `badradio-com` Worker is out of this repo).
+Injects the same iframe. Leave this snippet on **badradio.com** (the badradio.com Worker backup is in [`badradio-com/`](badradio-com/)).
 
 ## PWA (home screen)
 

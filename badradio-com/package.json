@@ -1,0 +1,14 @@
+{
+  "name": "badradio-com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/render_site.py && python3 scripts/make_assets.py",
+    "test": "node --test tests/contact.test.mjs",
+    "dev": "wrangler dev -c wrangler.worker.jsonc --port 38471 --ip 0.0.0.0",
+    "dev:pages": "wrangler pages dev public --port 38471 --ip 0.0.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}

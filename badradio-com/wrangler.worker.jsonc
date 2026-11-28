@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Production host for badradio.com. Script name must stay "badradio-com".
+  // Do not add badradio.rocks, stream.badradio.rocks, or the player Worker.
+  "name": "badradio-com",
+  "account_id": "d3779d5ecc8f217d8479529f6f0c4959",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-24",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "CONTACT_TO": "info@badradio.com",
+    "CONTACT_FROM": "outpost@badradio.com"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "badradio.com", "custom_domain": true },
+    { "pattern": "www.badradio.com", "custom_domain": true }
+  ]
+}
