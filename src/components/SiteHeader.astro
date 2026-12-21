@@ -6,48 +6,114 @@ interface Props {
 const { current } = Astro.props;
 
 const links = [
-  { href: '/', id: 'listen' as const, label: 'Listen' },
-  { href: '/about', id: 'about' as const, label: 'About' },
-  { href: '/schedule', id: 'schedule' as const, label: 'Schedule' },
+  { href: '/', id: 'listen', label: 'Listen' },
+  { href: '/about', id: 'about', label: 'About' },
+  {
+    href: 'https://statickings.badradio.com',
+    id: 'static-kings',
+    label: 'Static Kings',
+    external: true,
+  },
+  {
+    href: 'https://calm.badradio.rocks',
+    id: 'calm',
+    label: 'Calm (Invite Only)',
+    external: true,
+  },
+  { href: '/schedule', id: 'schedule', label: 'Schedule' },
+] as const;
+
+const linkClass = (id: (typeof links)[number]['id']) => [
+  'px-2 py-1 transition-colors whitespace-nowrap',
+  current === id ? 'text-amber' : 'text-muted hover:text-ink',
 ];
 ---
 
-<header class="border-b border-line">
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-    <div class="flex items-baseline justify-between gap-4">
-      <a href="/" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-        badradio
-      </a>
-      <p class="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-dim sm:text-xs">
-        Underground FM · listen live
-      </p>
+<header class="border-b border-line" data-site-header>
+  <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex items-baseline justify-between gap-4">
+        <a href="/" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          badradio
+        </a>
+        <p class="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-dim sm:text-xs">
+          Underground FM · listen live
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between gap-4">
+        <nav
+          aria-label="Station"
+          class="hidden flex-nowrap gap-1 font-mono text-xs uppercase tracking-[0.18em] lg:flex"
+        >
+          {
+            links.map((link) => (
+              <a
+                href={link.href}
+                aria-current={!('external' in link) && current === link.id ? 'page' : undefined}
+                target={'external' in link ? '_blank' : undefined}
+                rel={'external' in link ? 'noopener' : undefined}
+                class:list={linkClass(link.id)}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <button
+          type="button"
+          data-nav-toggle
+          class="border border-line px-2.5 py-1 font-mono text-xs uppercase tracking-[0.18em] text-muted hover:text-amber lg:hidden"
+          aria-expanded="false"
+          aria-controls="station-menu"
+        >
+          Menu
+        </button>
+
+        <p
+          class="inline-flex shrink-0 items-center gap-2 border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted"
+          title="Programming desk is on this site. Licensed stream comes from Live365 once the mount is set."
+        >
+          <span class="size-1.5 rounded-full bg-dim" aria-hidden="true"></span>
+          Desk online
+        </p>
+      </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <nav aria-label="Station" class="flex gap-1 font-mono text-xs uppercase tracking-[0.18em]">
-        {
-          links.map((link) => (
-            <a
-              href={link.href}
-              aria-current={current === link.id ? 'page' : undefined}
-              class:list={[
-                'px-2 py-1 transition-colors',
-                current === link.id ? 'text-amber' : 'text-muted hover:text-ink',
-              ]}
-            >
-              {link.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <p
-        class="inline-flex items-center gap-2 border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted"
-        title="Programming desk is on this site. Licensed stream comes from Live365 once the mount is set."
-      >
-        <span class="size-1.5 rounded-full bg-dim" aria-hidden="true"></span>
-        Desk online
-      </p>
-    </div>
+    <nav
+      id="station-menu"
+      data-nav-panel
+      aria-label="Station"
+      class="mt-3 hidden flex-col gap-1 font-mono text-xs uppercase tracking-[0.18em] lg:hidden"
+    >
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={!('external' in link) && current === link.id ? 'page' : undefined}
+            target={'external' in link ? '_blank' : undefined}
+            rel={'external' in link ? 'noopener' : undefined}
+            class:list={[...linkClass(link.id), 'block py-2']}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = header?.querySelector<HTMLElement>('[data-nav-panel]');
+  if (header && toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('hidden', !open);
+      panel.classList.toggle('flex', open);
+    });
+  }
+</script>
